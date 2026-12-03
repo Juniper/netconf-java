@@ -129,6 +129,13 @@ public class XMLTest {
     }
 
     @Test
+    public void GIVEN_separatorOnlyPath_WHEN_addPath_THEN_throwIllegalArgumentException() throws Exception {
+        XML xml = new XMLBuilder().createNewXML("parent");
+
+        assertThrows(IllegalArgumentException.class, () -> xml.addPath("/").setTextContent("value"));
+    }
+
+    @Test
     public void GIVEN_multiSegmentPath_WHEN_addPath_THEN_createNestedHierarchy() throws Exception {
         XMLBuilder builder = new XMLBuilder();
         XML xml = builder.createNewXML("parent");

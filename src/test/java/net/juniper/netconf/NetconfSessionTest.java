@@ -1,6 +1,5 @@
 package net.juniper.netconf;
 
-import com.google.common.base.Charsets;
 import com.jcraft.jsch.Channel;
 import net.juniper.netconf.element.RpcError;
 import net.juniper.netconf.element.RpcReply;
@@ -253,7 +252,7 @@ public class NetconfSessionTest {
     @Test
     public void executeRpcReturnsCorrectResponseForLldpRequest() throws Exception {
         byte[] lldpResponse = Files.readAllBytes(TestHelper.getSampleFile("responses/lldpResponse.xml").toPath());
-        String expectedResponse = new String(lldpResponse, Charsets.UTF_8)
+        String expectedResponse = new String(lldpResponse, StandardCharsets.UTF_8)
             .replaceAll(NetconfConstants.CR, NetconfConstants.EMPTY_LINE) + NetconfConstants.LF;
 
         Thread thread = new Thread(() -> {

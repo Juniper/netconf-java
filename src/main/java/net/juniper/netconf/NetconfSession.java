@@ -8,7 +8,6 @@
 
 package net.juniper.netconf;
 
-import com.google.common.annotations.VisibleForTesting;
 import com.jcraft.jsch.Channel;
 import com.jcraft.jsch.JSchException;
 import net.juniper.netconf.element.Datastore;
@@ -168,7 +167,6 @@ public class NetconfSession {
         setHelloReply(getRpcReply(hello));
     }
 
-    @VisibleForTesting
     String getRpcReply(String rpc) throws IOException {
         PreparedRpc preparedRpc = sendRpcRequest(rpc);
         String reply;
@@ -595,7 +593,6 @@ public class NetconfSession {
      * @return a string of the RPC command wrapped in &lt;rpc&gt;&lt; &gt;&lt;/rpc&gt;
      * @throws IllegalArgumentException if null is passed in as the rpcContent.
      */
-    @VisibleForTesting
     static String fixupRpc(String rpcContent) throws IllegalArgumentException {
         if (rpcContent == null) {
             throw new IllegalArgumentException("Null RPC");
