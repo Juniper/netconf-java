@@ -9,8 +9,6 @@
 package net.juniper.netconf;
 import java.util.logging.Logger;
 
-import com.google.common.base.Preconditions;
-
 import javax.xml.XMLConstants;
 
 import org.w3c.dom.Document;
@@ -261,7 +259,9 @@ public class XML {
      */
     public XML addPath(String path) {
         String[] elements = path.split("/");
-        Preconditions.checkArgument(elements.length >= 1);
+        if (elements.length == 0) {
+            throw new IllegalArgumentException();
+        }
         Element parent = activeElement;
         Element newElement = null;
         for (String element : elements) {
